@@ -1,0 +1,60 @@
+name: Storm Island CI
+
+# For a standalone repo, change the push branch, drop both path filters
+# and set GAME_DIR to "." if package.json is at the root.
+on:
+  push:
+    branches: [storm-island-v7-import]
+    paths:
+      - 'storm-island/**'
+      - '.github/workflows/ci-storm-island.yml'
+  pull_request:
+    paths:
+      - 'storm-island/**'
+      - '.github/workflows/ci-storm-island.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: storm-island-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GAME_DIR: storm-island
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      # All dependencies are built into Node.js, including node:sqlite.
+      - name: Build Worker and embedded browser assets
+        working-directory: ${{ env.GAME_DIR }}
+        run: npm run build
+      - name: Test engine, bots and multiplayer
+        working-directory: ${{ env.GAME_DIR }}
+        run: npm test
+      - name: Check deployment files
+        working-directory: ${{ env.GAME_DIR }}
+        run: |
+          test -s dist/server/index.js
+          node --check dist/server/index.js
+          test -s dist/drizzle/0000_match_rooms.sql
+      - name: Save tested Worker and migrations
+        if: success()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: storm-island-${{ github.sha }}
+          path: |
+            ${{ env.GAME_DIR }}/dist/server/index.js
+            ${{ env.GAME_DIR }}/dist/drizzle/*.sql
+          if-no-files-found: error
+          retention-days: 7
