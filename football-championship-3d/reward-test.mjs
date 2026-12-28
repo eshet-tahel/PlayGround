@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';import {isGoldCode,redeemBallCode,loadBallSkin,ballFaceColor} from './web/rewards.mjs';
+const cache=new Map();const storage={getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)};
+assert.equal(loadBallSkin(storage),'classic');for(const v of ['','1234','6766','67670'])assert(!redeemBallCode(v,storage));assert.equal(loadBallSkin(storage),'classic');assert(isGoldCode('6767'));assert(redeemBallCode('6767',storage));assert.equal(loadBallSkin(storage),'gold');assert.deepEqual(ballFaceColor([1,1,1],'gold'),[1,.79,.23]);assert.deepEqual(ballFaceColor([0,0,0],'gold'),[.64,.33,.045]);assert.deepEqual(ballFaceColor([1,1,1],'classic'),[1,1,1]);console.log('PASS: invalid code, correct 6767 code, storage persistence, gold and bronze ball faces');
+import {isKitCode,loadKitSkin,redeemKitCode,visualTeams} from './web/rewards.mjs';import {TEAMS} from './web/engine.mjs';import {playerAppearance} from './web/athlete.mjs';
+const other=new Map(),fresh={getItem:k=>other.get(k),setItem:(k,v)=>other.set(k,v)};
+assert(isKitCode('1212'));assert.equal(redeemKitCode('1212',false,fresh),'locked');assert.equal(loadKitSkin(fresh),'classic');assert(redeemBallCode('6767',fresh));assert.equal(loadKitSkin(fresh),'classic');assert.equal(redeemKitCode('1212',true,fresh),'gold');assert.equal(loadKitSkin(fresh),'gold');
+const home=visualTeams(TEAMS.slice(0,2),0,true),away=visualTeams(TEAMS.slice(0,2),1,true);assert(home[0].goldUniform&&!home[1].goldUniform);assert(away[1].goldUniform&&!away[0].goldUniform);
+const both=visualTeams(TEAMS.slice(0,2),1,true,true);assert(both[0].goldUniform&&both[1].goldUniform);assert.notEqual(both[0].color,both[1].color);assert.notDeepEqual(playerAppearance({id:0,i:0,team:0},home[0]).shirt,playerAppearance({id:0,i:0,team:0},TEAMS[0]).shirt);
+console.log('PASS: 1212 locked until 6767, persistent outfit, own-side kit, goalkeeper and two distinct golden teams');

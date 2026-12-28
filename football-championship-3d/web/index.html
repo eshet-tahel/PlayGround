@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#061321"><title>אליפות הכדורגל 3D</title><link rel="stylesheet" href="./game.css"></head>
+<body>
+<main id="game">
+<canvas id="pitch" aria-label="מגרש כדורגל תלת ממדי"></canvas>
+<div id="fx"></div>
+<header class="hud" id="hud" hidden>
+  <div class="topbar"><div class="club home"><i id="homeColor"></i><span id="homeName">עיר</span></div><div class="board" dir="ltr"><strong id="score">0 : 0</strong><div id="clock">00:00</div></div><div class="club away"><i id="awayColor"></i><span id="awayName">בירה</span></div></div>
+  <div class="hudside"><button id="pauseBtn" aria-label="עצור משחק">Ⅱ</button><button id="camBtn" title="שנה מצלמה">מצלמה</button><div class="zoom-controls" dir="ltr" aria-label="זום מצלמה"><button id="zoomOut" aria-label="הקטנת התצוגה">−</button><span id="zoomValue" aria-label="רמת הגדלה">100%</span><button id="zoomIn" aria-label="הגדלת התצוגה">+</button></div></div>
+  <div id="onlineHud" hidden role="status"></div><div id="halfLabel">מחצית 1</div><div id="worldHud" aria-label="העולם הנבחר">🏟️ אצטדיון</div>
+</header>
+<div id="announcement" class="announcement" hidden><b></b><small></small></div>
+<div id="playerHud" hidden><span id="badgeNum">9</span><div><strong id="playerName">חלוץ</strong><small id="playerState">הכדור אצלך</small><div class="stamina"><i id="stamina"></i></div></div><span id="direction">↗</span></div>
+<aside id="penaltyAim" hidden><div class="aim-head"><strong>🎯 כוון לשער</strong><span id="penaltyCount">1 / 5</span></div><div id="goalTarget" dir="ltr" tabindex="0" aria-label="בחר נקודה בשער; במקלדת אפשר להשתמש בחצים"><div class="goal-grid"></div><div id="aimPoint"></div></div><p>גרור לכל נקודה, ואז בעט</p><div id="penaltyDots" aria-label="תוצאות הבעיטות"></div></aside>
+<div id="powerHud" hidden><div>עוצמת בעיטה</div><div class="power"><i id="power"></i></div><strong id="powerValue">0%</strong></div>
+<canvas id="radar" width="220" height="140" hidden aria-label="מפה קטנה של המגרש"></canvas>
+<section id="controls" hidden dir="ltr">
+  <div id="stick" aria-label="ג'ויסטיק תנועה"><div class="stick-ring"></div><div id="knob"></div><span>MOVE</span></div>
+  <div class="actions"><button id="slide" class="action slide" aria-label="גליץ׳ – תיקול בגלישה">גליץ׳<small>V</small></button><button id="sprint" class="action sprint">ספרינט<small>SHIFT</small></button><button id="switch" class="action switch">חילוף<small>Q</small></button><button id="pass" class="action pass">מסירה<small>Z</small></button><button id="shot" class="action shot">בעיטה<small>X</small></button><button id="through" class="action through">עומק<small>C</small></button></div>
+</section>
+<div class="menu" id="menu">
+  <div class="menu-card">
+  <div class="brand"><span>⚽</span><div><div class="eyebrow">FOOTBALL CHAMPIONSHIP <span class="edition">ULTIMATE EDITION</span></div><h1>אליפות הכדורגל <em>3D</em></h1></div></div>
+  <p>בחר את הקבוצה שלך, את האצטדיון ואת המצב. 22 שחקנים, משחקי חברים בענן, אתגר פנדלים ומצלמות תלת־ממד.</p>
+  <div class="versus" dir="ltr"><div class="selection"><div class="crest" id="homeCrest">FC</div><label for="homeTeam">הקבוצה שלי</label><select id="homeTeam"><option value="0">עיר הכחולים</option><option value="1">האריות האדומים</option><option value="2">כוכבי הזהב</option><option value="3">סערה ירוקה</option></select></div><strong>VS</strong><div class="selection"><div class="crest enemy" id="awayCrest">FC</div><label for="awayTeam">היריבה</label><select id="awayTeam"><option value="1">האריות האדומים</option><option value="0">עיר הכחולים</option><option value="2">כוכבי הזהב</option><option value="3">סערה ירוקה</option></select></div></div>
+  <div class="world-picker"><div class="world-head"><strong>בחר עולם</strong><span id="worldDescription">אורות וקהל</span></div><div class="world-grid" id="worldGrid" role="group" aria-label="בחירת עולם"><button class="world-card classic" data-world="classic" aria-pressed="true"><span>🏟️</span><b>אצטדיון</b></button><button class="world-card space" data-world="space" aria-pressed="false"><span>🪐</span><b>חלל</b></button><button class="world-card neon" data-world="neon" aria-pressed="false"><span>🌆</span><b>עיר ניאון</b></button><button class="world-card ice" data-world="ice" aria-pressed="false"><span>❄️</span><b>עולם הקרח</b></button><button class="world-card lava" data-world="lava" aria-pressed="false"><span>🌋</span><b>הר געש</b></button><button class="world-card island" data-world="island" aria-pressed="false"><span>🌴</span><b>אי טרופי</b></button></div></div><div class="settings"><label>רמת קושי<select id="difficulty"><option value="0">קל</option><option value="1" selected>רגיל</option><option value="2">קשה</option></select></label><label>אורך המשחק<select id="duration"><option value="120">2 דקות</option><option value="240" selected>4 דקות</option><option value="360">6 דקות</option></select></label><label>צלילים<select id="audio"><option value="1">מופעל</option><option value="0">כבוי</option></select></label></div>
+  <button class="online-toggle" id="onlineToggle" aria-expanded="false">🌐 משחק עם חבר אונליין <span>1 נגד 1</span></button>
+  <section id="onlinePanel" hidden aria-label="משחק עם חבר">
+    <p>כל אחד משחק ממכשיר משלו. צור חדר פרטי, שלח לחבר את הקוד או הקישור, ושחקו זה נגד זה.</p>
+    <div id="roomOptions"><button id="createRoom" class="start">צור חדר חדש</button><label for="roomCode">יש לך קוד מחבר?</label><div class="room-join"><input id="roomCode" placeholder="קוד חדר" maxlength="8" dir="ltr" autocomplete="off" autocapitalize="characters"><button id="joinRoom">הצטרף</button></div></div>
+    <div id="roomWaiting" hidden><p>קוד החדר שלך</p><strong id="roomDisplay" dir="ltr"></strong><button id="copyInvite" class="practice">העתק קישור לחבר</button><input id="inviteLink" dir="ltr" readonly aria-label="קישור לחדר"><button id="cancelRoom" class="practice">סגור חדר</button></div>
+    <p id="roomStatus" role="status" aria-live="polite">לא נדרש חשבון נוסף. משחק לשני חברים.</p>
+  </section>
+  <button class="start" id="start">משחק יחיד <span>▶</span></button>
+  <div class="mode-grid"><button class="practice" id="practice">⚽ אימון חופשי</button><button class="practice challenge" id="penalty">🏆 אתגר 5 פנדלים</button></div><button id="rewardButton" class="reward-button"><span>🎁 הזנת קוד</span><span id="rewardBadge" hidden>כדור זהב ✨</span></button><label class="quality-setting">איכות התצוגה<select id="quality"><option value="auto">אוטומטית (מומלץ)</option><option value="smooth">תנועה חלקה</option><option value="detail">גרפיקה מרבית</option></select></label>
+  <p class="instruction">בטלפון השתמש בג'ויסטיק ובכפתורים. פתח או קרב שתי אצבעות על המגרש כדי לשנות את הזום. במחשב: חצים או WASD, ‏Z מסירה, ‏X בעיטה, ‏C מסירת עומק, ‏Shift ספרינט, ‏Q חילוף, ‏V גליץ׳. החזק בעיטה כדי לצבור עוצמה. כשאין כדור, כפתור הבעיטה הופך לחטיפה.</p>
+  <div class="disclaimer">משחק מקורי בהשראת משחקי כדורגל. לא מוצר רשמי של EA SPORTS.</div>
+  </div>
+</div>
+<div id="breakMenu" class="menu" hidden><div class="menu-card break-card"><div class="eyebrow">MATCH CENTER</div><h2 id="breakTitle">המשחק מושהה</h2><div class="bigScore" id="breakScore" dir="ltr">0 : 0</div><p id="breakDesc"></p><div id="stats"></div><button class="start" id="resume">המשך משחק</button><button class="practice" id="restart">משחק חדש</button><button class="practice" id="rewardPause">🎁 הזנת קוד</button><button class="practice" id="back">חזרה לתפריט</button></div></div>
+<dialog id="rewardDialog" aria-labelledby="rewardTitle" dir="rtl"><form id="rewardForm"><div class="reward-icon" aria-hidden="true">⚽</div><h2 id="rewardTitle">הזנת קוד</h2><p>הזן את הקוד שלך כדי לפתוח פרס מיוחד.</p><label for="rewardCode">קוד פרס</label><input id="rewardCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" dir="ltr" required><button id="redeemCode" class="start" type="submit">מימוש הקוד</button><p id="rewardMessage" role="status" aria-live="polite"></p><button id="closeReward" class="practice" type="button">סגור</button></form></dialog>
+<div id="error" hidden><h2>לא הצלחתי לפתוח את התלת־ממד</h2><p>נדרש מכשיר ודפדפן התומכים ב־WebGL. נסה לפתוח בכרום.</p></div>
+</main><script type="module" src="./main.mjs"></script></body></html>
