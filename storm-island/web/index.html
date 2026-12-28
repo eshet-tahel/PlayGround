@@ -1,0 +1,24 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b182c"><title>Storm Island 3D | אי הסערה</title><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="world" aria-label="אי משחק תלת־ממדי"></canvas>
+<div id="shade"></div>
+<main id="lobby" class="screen"><section class="hero"><div class="eyebrow"><span>STORM ISLAND</span> · עונה 01</div><div class="logo" dir="ltr">STORM<span>ISLAND</span><small>3D BATTLE ROYALE</small></div><h1>האי מחכה לך.</h1><p>20 מתחרים. כולם נגד כולם.<br>נחת, אסוף ציוד, בנה מחסה והישאר האחרון.</p><div class="skinTitle">בחר את החליפה שלך</div><div id="skins"><button class="skin on" data-skin="0"><i style="--skin:#40ceff">◆</i>נובה</button><button class="skin" data-skin="1"><i style="--skin:#ff884a">◆</i>בלייז</button><button class="skin" data-skin="2"><i style="--skin:#bf83ff">◆</i>אוריון</button></div><div class="mode"><button id="friends">✦ עם חבר</button><button id="easy">אימון</button><button id="normal" class="on">באטל רויאל</button></div><button id="play">▶ &nbsp; שחק עכשיו</button><div class="sub">משחק יחיד נגד 19 יריבים ממוחשבים · ללא רכישות</div><div id="best"></div></section><aside class="brief"><b>איך משחקים?</b><p>בטלפון: ג׳ויסטיק לתנועה, החלקה במסך כדי לכוון, וכפתורי פעולה.</p><p>במחשב: WASD לתנועה, גרור את העכבר לכיוון. F לפולס, רווח לקפיצה, Q לקיר, E למדרון ו-R לטעינה.</p><span>לחוויה הטובה ביותר החזק את הטלפון לרוחב.</span></aside></main>
+<div id="hud" hidden><header><div class="stats"><div><small>נשארו</small><b id="alive">20</b></div><div><small>הדחות</small><b id="tags">0</b></div><div><small>סערה</small><b id="clock">0:42</b></div></div><div class="headActions"><button id="pause" aria-label="השהיה">Ⅱ</button><button id="sound" aria-label="צלילים">♬</button></div></header>
+<div id="mapBox"><canvas id="map" width="180" height="180"></canvas><span id="location">אי הסערה</span></div><div id="notice"></div><div id="feed"></div><div id="cross">＋</div><div id="danger" hidden>⚠ אתה בתוך הסערה! רוץ למעגל</div><div id="dropGuide"><button id="land">🪂 נחיתה עכשיו</button><span>הזז את הג׳ויסטיק כדי לבחור היכן לנחות</span></div>
+<div id="lookArea"></div><div id="stick" aria-label="ג׳ויסטיק תנועה"><div id="knob"></div></div>
+<div class="actions"><button id="jump">⬆<small>קפיצה</small></button><button id="sprint">⚡<small>ריצה</small></button><button id="fire">◉<small>פולס</small></button><button id="reload">⟳<small>טעינה</small></button></div>
+<div id="confirmBuild" hidden><button id="place">✓ בנה</button><button id="cancelBuild">ביטול</button><span id="reason"></span></div>
+<div class="build"><button id="wall">▥<small>קיר</small></button><button id="ramp">▱<small>מדרון</small></button><button id="gather">✦<small>איסוף</small></button><span id="wood">80 ◇</span></div>
+<footer><div class="meters"><div class="meter shield"><i id="shieldBar"></i><span>◈ <b id="shield">50</b></span></div><div class="meter health"><i id="hpBar"></i><span>✚ <b id="hp">100</b></span></div></div><div id="slots"><button data-slot="pulse" class="selected">⚡<small>פולס</small></button><button data-slot="burst" disabled>✺<small>נובה</small></button><button data-slot="rapid" disabled>☄<small>ברק</small></button></div><div class="ammo"><b id="ammo">18</b><small id="reserve">/ 150</small></div></footer></div>
+<section id="overlay" class="screen" hidden><div class="result"><div id="resultBadge">◆</div><h2 id="resultTitle">השהיה</h2><p id="resultText"></p><button id="resume">המשך משחק</button><button id="again">משחק חדש</button><button id="home">חזרה ללובי</button></div></section><dialog id="rooms" dir="rtl">
+<button id="closeRoom" aria-label="סגירה">×</button>
+<h2>דו־קרב באי</h2><small>גרסה 7</small>
+<div id="roomForm">
+<p>שני שחקנים על אותו אי. האחרון שנשאר מנצח.</p>
+<button id="createRoom">יצירת חדר פרטי</button>
+<form id="joinForm"><input dir="ltr" id="invite" aria-label="קוד חדר" placeholder="קוד חדר" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button>הצטרפות</button></form>
+<button id="reconnect" hidden>חזרה לחדר שלי</button>
+</div>
+<div id="waiting" hidden><p>שלחו את הקוד או הקישור לחבר אחד. הקרב יתחיל עם ההצטרפות.</p><strong dir="ltr" id="roomCode"></strong><input readonly dir="ltr" id="roomURL" aria-label="קישור הזמנה"><button id="copyRoom">העתקת קישור</button></div>
+<p role="status" id="roomStatus"></p>
+</dialog><div id="netStatus" hidden></div><div id="error" hidden></div>
+<script type="module" src="main.mjs?v=7"></script></body></html>
