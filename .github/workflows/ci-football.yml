@@ -1,0 +1,61 @@
+name: Football CI
+
+# For a standalone repository, change the branch filter, drop both path
+# filters and set working-directory to "." if the game moves to the root.
+"on":
+  push:
+    branches: [football-championship-v14-import]
+    paths:
+      - 'football-championship-3d/**'
+      - '.github/workflows/ci-football.yml'
+  pull_request:
+    paths:
+      - 'football-championship-3d/**'
+      - '.github/workflows/ci-football.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: football-championship-3d
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build Worker and validate entry point
+        run: |
+          npm run build
+          node scripts/validate-artifact.mjs
+      - name: Run all football tests
+        run: |
+          set -euo pipefail
+          shopt -s failglob
+          for suite in *test.mjs; do
+            echo "Running $suite"
+            node "./$suite"
+          done
+      - name: Package tested Worker and D1 migrations
+        run: |
+          set -euo pipefail
+          test -s dist/server/index.js
+          test -s dist/.openai/hosting.json
+          test -s dist/drizzle/0000_match_rooms.sql
+          tar -czf "$RUNNER_TEMP/football.tar.gz" -C dist server/index.js .openai/hosting.json drizzle
+          tar -tzf "$RUNNER_TEMP/football.tar.gz"
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: football-${{ github.sha }}
+          path: ${{ runner.temp }}/football.tar.gz
+          if-no-files-found: error
+          retention-days: 5
